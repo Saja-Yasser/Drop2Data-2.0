@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22></text></svg>">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop2Data | Profile</title>
+    <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+  <!-- Add Avatar Picker Styles -->
+  <style>
+    /* Avatar Picker Styles */
+    #avatarPicker {
+        display: none;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        position: relative;
+        z-index: 1000;
+        border: 1px solid rgba(255,255,255,0.2);
+        max-width: 300px;
+        margin-bottom: 15px;
+    }
+
+    .avatar-option {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 3px solid transparent;
+        object-fit: cover;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .avatar-option:hover {
+        transform: scale(1.15) translateY(-5px);
+        border-color: #32bcab;
+        box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+    }
+
+    .avatar-option:active {
+        transform: scale(0.95);
+    }
+
+    #changeAvatarBtn {
+        margin: 15px 0 15px 0;
+        padding: 10px 20px;
+        background: #1b2e4e;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    #changeAvatarBtn:hover {
+        transform: translateY(-2px);
+    }
+
+    #changeAvatarBtn:active {
+        transform: translateY(0);
+    }
+
+    .user-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        transition: transform 0.3s ease;
+    }
+
+    .user-avatar:hover {
+        transform: scale(1.05);
+    }
+
+    /* Update message styles */
+    .update-message {
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        animation: slideDown 0.3s ease;
+        position: relative;
+        background: white;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .success-message {
+        background: linear-gradient(135deg, #4CAF5020 0%, #45a04920 100%);
+        border-left: 4px solid #4CAF50;
+    }
+
+    .warning-message {
+        background: linear-gradient(135deg, #ff980020 0%, #f57c0020 100%);
+        border-left: 4px solid #ff9800;
+    }
+
+    .error-message {
+        background: linear-gradient(135deg, #f4433620 0%, #d32f2f20 100%);
+        border-left: 4px solid #f44336;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Sidebar adjustments */
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="navbar-container"></div>
+<div style="display: flex; flex-direction: column; align-items: center;">
+    <div class="container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <img src="avatars/default.jpeg" class="user-avatar" id="userAvatar" alt="💧">
+                <button id="changeAvatarBtn">Change Avatar</button>
+
+                <div id="avatarPicker" style="gap:10px; margin-top:10px; flex-wrap:wrap; justify-content: center;">
+                    <img src="avatars/avatar1.png" class="avatar-option" alt="Avatar 1">
+                    <img src="avatars/avatar2.jpeg" class="avatar-option" alt="Avatar 2">
+                    <img src="avatars/avatar3.jpeg" class="avatar-option" alt="Avatar 3">
+                    <img src="avatars/avatar4.jpeg" class="avatar-option" alt="Avatar 4">
+                    <img src="avatars/avatar5.jpeg" class="avatar-option" alt="Avatar 5">
+                    <img src="avatars/avatar6.jpeg" class="avatar-option" alt="Avatar 6">
+                    <img src="avatars/avatar7.jpeg" class="avatar-option" alt="Avatar 7">
+                    <img src="avatars/avatar8.jpeg" class="avatar-option" alt="Avatar 8">
+                    <img src="avatars/avatar9.jpeg" class="avatar-option" alt="Avatar 9">
+                    <img src="avatars/avatar10.jpeg" class="avatar-option" alt="Avatar 10">
+                    <img src="avatars/avatar11.jpeg" class="avatar-option" alt="Avatar 11">
+                    <img src="avatars/avatar12.jpeg" class="avatar-option" alt="Avatar 12">
+                </div>
+                <h2 class="user-name" id="userName">Loading...</h2>
+                <p class="user-email" id="userEmail">user@example.com</p>
+                
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="#" class="active">
+                            <span class="menu-icon"><i class="fas fa-user"></i></span>
+                            <span>My Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Drop2Data dashboard/index.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="challenge.html">
+                            <i class="fas fa-trophy"></i>
+                            <span>Challenge</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product.html">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="research.html">
+                            <i class="fas fa-flask"></i>
+                            <span>Research Hub</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="awareness.html">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Awareness Center</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="index.html">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Profile Content -->
+            <section class="profile-content" id="profileContent">
+                <div class="loading" id="loadingState">
+                    <div class="spinner"></div>
+                    Loading your profile...
+                </div>
+
+                <!-- Content will be loaded here dynamically -->
+                <div id="profileData" style="display: none;">
+                    <!-- Personal Information Section -->
+                    <div class="section-title">
+                        Personal Information
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-label">
+                                <span><i class="fas fa-envelope"></i></span> Email Address
+                            </div>
+                            <div class="info-value" id="infoEmail">user@example.com</div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-label">
+                                <span><i class="fas fa-phone"></i></span> Phone Number
+                            </div>
+                            <div class="info-value" id="infoPhone">+20 123 456 7890</div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-label">
+                                <span><i class="fas fa-venus-mars"></i></span> Gender
+                            </div>
+                            <div class="info-value" id="infoGender">Female</div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-label">
+                                <span><i class="fas fa-birthday-cake"></i></span> Age
+                            </div>
+                            <div class="info-value" id="infoAge">25 years</div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-label">
+                                <span><i class="fas fa-map-marker-alt"></i></span> Region
+                            </div>
+                            <div class="info-value" id="infoRegion">Cairo</div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-label">
+                                <span><i class="fas fa-users"></i></span> Family Members
+                            </div>
+                            <div class="info-value" id="infoFamily">4 members</div>
+                        </div>
+                    </div>
+
+                    <!-- Account Stats -->
+                    <div class="section-title">
+                        Account Statistics
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-icon"><i class="fas fa-calendar-day"></i></span>
+                            <div class="stat-value" id="statDays">14</div>
+                            <div class="stat-label">Days Active</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <span class="stat-icon"><i class="fas fa-tint"></i></span>
+                            <div class="stat-value" id="statSaved">245</div>
+                            <div class="stat-label">Liters Saved</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <span class="stat-icon"><i class="fas fa-money-bill-wave"></i></span>
+                            <div class="stat-value" id="statMoney">$12.50</div>
+                            <div class="stat-label">Money Saved</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <span class="stat-icon"><i class="fas fa-leaf"></i></span>
+                            <div class="stat-value" id="statImpact">78%</div>
+                            <div class="stat-label">Eco Impact</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script>
+    // ====== YOUR GOOGLE SCRIPT URL ======
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6jkKGGCwb7LlaLq5ovCbKAXo_s4nj-23cae9zNPXc8oKa6wK5hIOLidsi4tOHuNbsQQ/exec";
+    let currentUser = null;
+    let isFetchingData = false;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🔍 DOM fully loaded');
+        
+        // Check if user is logged in
+        const userData = JSON.parse(localStorage.getItem('user'));
+        const tempUserData = JSON.parse(localStorage.getItem('tempUser'));
+        
+        if (!userData && !tempUserData) {
+            // No user data found, redirect to login
+            alert('Please login first');
+            window.location.href = 'signup.html';
+            return;
+        }
+        
+        // Use temp user data if available (from signup), otherwise use regular user data
+        currentUser = userData || tempUserData;
+        console.log('📱 Current user from localStorage:', currentUser);
+        
+        // First, display cached data immediately
+        if (currentUser) {
+            console.log('📱 Displaying cached data first');
+            populateUserData(currentUser);
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('profileData').style.display = 'block';
+        }
+        
+        // Then try to load fresh data from Google Sheets
+        if (!isFetchingData) {
+            isFetchingData = true;
+            fetchUserData(currentUser.email);
+        }
+
+        // ===== AVATAR SELECTION SYSTEM - FIXED =====
+        const changeAvatarBtn = document.getElementById('changeAvatarBtn');
+        const avatarPicker = document.getElementById('avatarPicker');
+        const userAvatarImg = document.getElementById('userAvatar');
+
+        if (changeAvatarBtn && avatarPicker && userAvatarImg) {
+            console.log('✅ Avatar elements found and ready');
+            
+            // Toggle avatar picker on button click
+            changeAvatarBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation(); // Prevent event bubbling
+                console.log('🖼️ Avatar button clicked');
+                
+                // Toggle display
+                if (avatarPicker.style.display === 'none' || avatarPicker.style.display === '') {
+                    avatarPicker.style.display = 'flex';
+                    console.log('📂 Avatar picker opened');
+                } else {
+                    avatarPicker.style.display = 'none';
+                    console.log('📂 Avatar picker closed');
+                }
+            });
+
+            // Handle avatar selection
+            document.querySelectorAll('.avatar-option').forEach(img => {
+                img.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    console.log('✨ Avatar selected:', this.src);
+                    
+                    const fullPath = this.getAttribute('src');
+                    const fileName = fullPath.split('/').pop(); // avatar3.jpeg
+
+                    // Update UI instantly
+                    userAvatarImg.src = fullPath;
+
+                    // Save to user object
+                    if (currentUser && currentUser.email) {
+                        currentUser.avatar = fileName;
+
+                        // Save locally
+                        if (localStorage.getItem('user')) {
+                            localStorage.setItem('user', JSON.stringify(currentUser));
+                        } else if (localStorage.getItem('tempUser')) {
+                            localStorage.setItem('tempUser', JSON.stringify(currentUser));
+                        }
+
+                        console.log("✅ Avatar updated locally:", fileName);
+
+                        // 🔥 SEND TO GOOGLE SHEETS
+                        updateAvatarInDatabase(currentUser.email, fileName);
+
+                    } else {
+                        console.warn('⚠️ No user found to save avatar');
+                        showUpdateMessage('Please log in again to save avatar', 'warning');
+                    }
+
+                    // Hide picker
+                    avatarPicker.style.display = 'none';
+                });
+            });
+
+            // Close picker when clicking outside
+            document.addEventListener('click', function(e) {
+                if (avatarPicker.style.display === 'flex') {
+                    if (!changeAvatarBtn.contains(e.target) && !avatarPicker.contains(e.target)) {
+                        avatarPicker.style.display = 'none';
+                        console.log('📂 Avatar picker closed (click outside)');
+                    }
+                }
+            });
+
+            // Prevent picker from closing when clicking inside it
+            avatarPicker.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+        } else {
+            console.error('❌ Avatar elements not found:', {
+                changeAvatarBtn: !!changeAvatarBtn,
+                avatarPicker: !!avatarPicker,
+                userAvatarImg: !!userAvatarImg
+            });
+        }
+
+        // ===== MODAL HANDLING =====
+        // (Keep your existing modal code here)
+        
+        // Logout functionality
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('user');
+                    localStorage.removeItem('tempUser');
+                    window.location.href = 'signup.html';
+                }
+            });
+        }
+    });
+
+    
+    // ====== FETCH USER DATA FROM GOOGLE SHEETS ======
+    function fetchUserData(email) {
+        console.log('🔄 Fetching fresh user data for:', email);
+        
+        // Create unique callback name
+        const callbackName = 'profile_callback_' + Date.now() + '_' + Math.random().toString(36).substr(2);
+        console.log('📞 Callback name:', callbackName);
+        
+        // Create the URL with parameters
+        const params = new URLSearchParams({
+            type: 'getUserProfile',
+            email: email,
+            callback: callbackName,
+            t: Date.now() // Cache buster
+        });
+        
+        const requestUrl = GOOGLE_SCRIPT_URL + '?' + params.toString();
+        console.log('🌐 Request URL:', requestUrl);
+        
+        // Define the callback function BEFORE creating the script
+        window[callbackName] = function(response) {
+            console.log('📥 Received response in callback:', callbackName);
+            console.log('📊 Response data:', response);
+            
+            // Handle the response
+            if (response && response.success && response.user) {
+                console.log('✅ Fresh user data loaded successfully');
+                
+                // Update current user with fresh data from server
+                currentUser = { ...currentUser, ...response.user };
+                console.log('🔄 Updated user data:', currentUser);
+                
+                // Update localStorage with fresh data
+                if (localStorage.getItem('user')) {
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                } else if (localStorage.getItem('tempUser')) {
+                    localStorage.setItem('tempUser', JSON.stringify(currentUser));
+                }
+                
+                // Populate the UI with updated user data
+                populateUserData(currentUser);
+                
+                // Show success message
+                console.log('Profile data refreshed from server!', 'success');
+            } else {
+                console.log('⚠️ Could not fetch fresh data, using cached data');
+                console.log('Using cached data (server unavailable)', 'warning');
+            }
+            
+            // Clean up - remove callback after use
+            setTimeout(() => {
+                if (window[callbackName]) {
+                    delete window[callbackName];
+                    console.log('🧹 Cleaned up callback:', callbackName);
+                }
+            }, 1000);
+            
+            isFetchingData = false;
+        };
+        
+        // Create script element for JSONP
+        const script = document.createElement('script');
+        script.src = requestUrl;
+        script.id = 'jsonp-script-' + callbackName;
+        
+        // Add error handling
+        script.onerror = function() {
+            console.error('❌ Script load error for callback:', callbackName);
+            
+            // Clean up
+            if (script.parentNode) {
+                document.head.removeChild(script);
+            }
+            
+            // Remove callback
+            setTimeout(() => {
+                if (window[callbackName]) {
+                    delete window[callbackName];
+                }
+            }, 1000);
+            
+            console.log('Could not connect to server. Using cached data.', 'warning');
+            isFetchingData = false;
+        };
+        
+        // Add timeout handling
+        const timeout = setTimeout(function() {
+            console.warn('⏰ Request timeout for callback:', callbackName);
+            
+            if (script.parentNode) {
+                document.head.removeChild(script);
+            }
+            
+            // Don't delete callback immediately as response might still come
+            setTimeout(() => {
+                if (window[callbackName]) {
+                    delete window[callbackName];
+                }
+            }, 5000);
+            
+            console.log('Server timeout. Using cached data.', 'warning');
+            isFetchingData = false;
+        }, 10000); // 10 second timeout
+        
+        // Add the script to the page
+        document.head.appendChild(script);
+        console.log('📤 Script added to page with callback:', callbackName);
+    }
+
+    // ====== POPULATE USER DATA IN UI ======
+    function populateUserData(user) {
+        if (!user) {
+            console.error('❌ No user data provided to populateUserData');
+            return;
+        }
+        
+        console.log('🎨 Populating UI with user data:', user);
+        
+        // Format phone number for display
+        function formatPhoneNumber(phone) {
+            if (phone === undefined || phone === null) {
+                return 'Not provided';
+            }
+            
+            let phoneStr;
+            try {
+                phoneStr = String(phone);
+            } catch (e) {
+                console.error('❌ Error converting phone to string:', e);
+                return 'Not provided';
+            }
+            
+            if (!phoneStr.trim()) {
+                return 'Not provided';
+            }
+            
+            const cleaned = phoneStr.replace(/\D/g, '');
+            
+            if (!cleaned) {
+                return phoneStr;
+            }
+            
+            if (cleaned.startsWith('20')) {
+                const countryCode = '20';
+                const rest = cleaned.substring(2);
+                
+                if (rest.length <= 3) return `+${countryCode} ${rest}`;
+                if (rest.length <= 6) return `+${countryCode} ${rest.substring(0, 3)} ${rest.substring(3)}`;
+                return `+${countryCode} ${rest.substring(0, 3)} ${rest.substring(3, 6)} ${rest.substring(6, 10)}`;
+            }
+            
+            if (cleaned.length <= 3) return `+${cleaned}`;
+            if (cleaned.length <= 6) return `+${cleaned.substring(0, 3)} ${cleaned.substring(3)}`;
+            return `+${cleaned.substring(0, 3)} ${cleaned.substring(3, 6)} ${cleaned.substring(6, 10)}`;
+        }
+        
+        // Calculate days since account creation
+        function calculateDaysActive(createdDate) {
+            if (!createdDate) return Math.floor(Math.random() * 30) + 1;
+            
+            try {
+                const created = new Date(createdDate);
+                const now = new Date();
+                const diffTime = Math.abs(now - created);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                return diffDays;
+            } catch (e) {
+                console.log('📅 Error calculating days active:', e);
+                return Math.floor(Math.random() * 30) + 1;
+            }
+        }
+
+        // ===== Avatar Loading =====
+        const avatarImage = user.avatar
+            ? "avatars/" + user.avatar
+            : "avatars/default.jpeg";
+
+        document.getElementById('userAvatar').src = avatarImage;
+        
+        // Basic info
+        document.getElementById('userName').textContent = user.name || 'User';
+        document.getElementById('userEmail').textContent = user.email || 'Not provided';
+        
+        // Personal information
+        document.getElementById('infoEmail').textContent = user.email || 'Not provided';
+        document.getElementById('infoPhone').textContent = formatPhoneNumber(user.phone);
+        document.getElementById('infoGender').textContent = user.gender || 'Not specified';
+        
+        const ageDisplay = user.age ? user.age + ' years' : 'Not specified';
+        document.getElementById('infoAge').textContent = ageDisplay;
+        
+        document.getElementById('infoRegion').textContent = user.region || 'Not specified';
+        
+        const familyCount = user.familyno || user.familyMembers || '1';
+        const familyText = familyCount + ' member(s)';
+        document.getElementById('infoFamily').textContent = familyText;
+        
+        // Calculate stats
+        const daysActive = calculateDaysActive(user.created_at);
+        const litersSaved = Math.floor(daysActive * 17.5);
+        const moneySaved = (litersSaved * 0.05).toFixed(2);
+        const ecoImpact = Math.min(100, Math.floor((litersSaved / 1000) * 100));
+        
+        document.getElementById('statDays').textContent = daysActive;
+        document.getElementById('statSaved').textContent = litersSaved.toLocaleString();
+        document.getElementById('statMoney').textContent = '$' + moneySaved;
+        document.getElementById('statImpact').textContent = ecoImpact + '%';
+        
+        console.log('✅ UI populated successfully');
+    }
+
+    // ====== UPDATE PASSWORD IN GOOGLE SHEETS ======
+    function updateUserPassword(email, currentPassword, newPassword) {
+        console.log('🔄 Updating password for:', email);
+        alert('Password update functionality requires adding a password update endpoint to the Google Apps Script.\n\nFor now, please contact the administrator to change your password.');
+    }
+
+    // ====== SHOW UPDATE MESSAGE ======
+    function showUpdateMessage(message, type) {
+        // Remove any existing message
+        const existingMsg = document.querySelector('.update-message');
+        if (existingMsg) {
+            existingMsg.remove();
+        }
+        
+        // Create message element
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'update-message';
+        
+        if (type === 'success') {
+            messageDiv.className += ' success-message';
+        } else if (type === 'warning') {
+            messageDiv.className += ' warning-message';
+        } else {
+            messageDiv.className += ' error-message';
+        }
+        
+        messageDiv.innerHTML = `
+            <p style="margin: 0; display: flex; align-items: center; gap: 10px;">
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-times-circle'}" 
+                   style="color: ${type === 'success' ? '#4CAF50' : type === 'warning' ? '#ff9800' : '#f44336'};"></i>
+                ${message}
+            </p>
+            <button class="btn btn-secondary" onclick="this.parentElement.remove()" style="margin-top: 10px; padding: 5px 15px; font-size: 12px; background: #86898c; border: none; border-radius: 15px; cursor: pointer;">
+                Dismiss
+            </button>
+        `;
+        
+        // Add to page
+        const profileContent = document.getElementById('profileContent');
+        profileContent.insertBefore(messageDiv, profileContent.firstChild);
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+            if (messageDiv.parentNode) {
+                messageDiv.remove();
+            }
+        }, 5000);
+    }
+
+        function updateAvatarInDatabase(email, avatarFile) {
+        console.log("📤 Sending avatar to server...");
+
+        const callbackName = "avatar_callback_" + Date.now();
+
+        const params = new URLSearchParams({
+            type: "updateAvatar",
+            email: email,
+            avatar: avatarFile,
+            callback: callbackName,
+            t: Date.now()
+        });
+
+        const script = document.createElement("script");
+        script.src = GOOGLE_SCRIPT_URL + "?" + params.toString();
+
+        window[callbackName] = function(response) {
+            console.log("📥 Avatar update response:", response);
+
+            if (response && response.success) {
+                showUpdateMessage("Avatar updated successfully!", "success");
+            } else {
+                showUpdateMessage("Failed to save avatar to database", "error");
+            }
+
+            delete window[callbackName];
+            document.head.removeChild(script);
+        };
+
+        script.onerror = function() {
+            showUpdateMessage("Server error while saving avatar", "error");
+            delete window[callbackName];
+            document.head.removeChild(script);
+        };
+
+        document.head.appendChild(script);
+    }
+</script>
+
+<div id="footer-container"></div>
+
+<link rel="stylesheet" href="/css/components.css">
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="/js/load-components.js"></script>
+<script src="/js/navbar.js"></script>
+<script src="/js/footer.js"></script>
+<script src="/js/awareness.js"></script>
+
+<script>
+  (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="_ugSacJw4DmGuOGzHNsWD";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+</body>
+</html>

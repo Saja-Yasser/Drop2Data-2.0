@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color: #001a2c;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop2Data | Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <!-- EmailJS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <style>
+#catalog-page-wrapper {
+    --teal: #34c7b3;
+    --dark-blue: #001a2c;
+    --sidebar-w: 280px;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    
+    background: var(--bg-main) !important;
+    min-height: 100vh;
+    display: flex !important;
+    flex-direction: row !important;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#catalog-page-wrapper .product-sidebar {
+    width: var(--sidebar-w) !important;
+    background: var(--bg-card) !important;
+    backdrop-filter: blur(14px) !important;
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 100vh !important;
+    padding: 40px 20px !important;
+    border-right: 1px solid rgba(255,255,255,0.1) !important;
+    z-index: 0 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+}
+
+#catalog-page-wrapper .product-sidebar h2 { 
+    color: var(--teal) !important; 
+    margin-bottom: 30px !important; 
+    font-size: 1.5rem !important; 
+    text-align: center !important; 
+}
+
+#catalog-page-wrapper .cat-menu { display: flex !important; flex-direction: column !important; gap: 10px !important; }
+
+#catalog-page-wrapper .cat-item {
+    padding: 15px !important; 
+    border-radius: 12px !important; 
+    cursor: pointer !important; 
+    transition: 0.3s !important;
+    display: flex !important; 
+    align-items: center !important; 
+    gap: 12px !important; 
+    color: var(--text-secondary) !important;
+    text-decoration: none !important;
+    background: transparent;
+    border: none !important;
+}
+
+#catalog-page-wrapper .cat-item:hover, 
+#catalog-page-wrapper .cat-item.active { 
+    background: var(--teal) !important; 
+    color: var(--navy) !important; 
+    font-weight: bold !important; 
+}
+
+#catalog-page-wrapper .main-content {
+    flex: 1 !important;
+    padding: 40px !important;
+    width: calc(100% - var(--sidebar-w)) !important;
+    min-width: 0 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+}
+
+#catalog-page-wrapper .header-box { 
+    display: flex !important; 
+    justify-content: space-between !important; 
+    align-items: center !important; 
+    margin-bottom: 40px !important;
+    flex-wrap: wrap !important; 
+    gap: 20px !important;
+}
+
+#catalog-page-wrapper .search-bar { width: 400px !important; max-width: 100% !important; position: relative !important; }
+#catalog-page-wrapper .search-bar input {
+    width: 100% !important; 
+    padding: 12px 20px !important; 
+    border-radius: 25px !important; 
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    background: var(--bg-card-light) !important; 
+    color: var(--text-main) !important; 
+    outline: none !important;
+}
+
+/* Cart Styles */
+.cart-container {
+    position: relative;
+    display: inline-block;
+}
+
+.cart-icon {
+    background: var(--teal);
+    color: var(--navy);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: 0.3s;
+    border: 2px solid var(--teal);
+}
+
+.cart-icon:hover {
+    transform: scale(1.1);
+    background: transparent;
+    color: var(--teal);
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4444;
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 2px solid var(--navy);
+}
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    height: 100vh;
+    background: #001a2c;
+    border-left: 2px solid var(--teal);
+    padding: 20px;
+    transition: right 0.3s ease;
+    z-index: 1000;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+    overflow-y: auto;
+    opacity: 1;
+}
+
+.cart-panel,
+.cart-header,
+.cart-item,
+.empty-cart {
+    background: #001a2c;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--teal);
+}
+
+.cart-header h3 {
+    color: var(--teal);
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.close-cart {
+    background: transparent;
+    border: none;
+    color: var(--teal);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-cart:hover {
+    transform: scale(1.2);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.cart-item-img {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cart-item-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-name {
+    color: white;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.cart-item-price {
+    color: var(--teal);
+    font-weight: bold;
+}
+
+.cart-item-remove {
+    color: #ff4444;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.2s;
+    background: transparent;
+    border: none;
+}
+
+.cart-item-remove:hover {
+    transform: scale(1.2);
+}
+
+.cart-total {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid var(--teal);
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cart-total span:last-child {
+    color: var(--teal);
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: var(--teal);
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.checkout-btn:hover {
+    background: transparent;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+}
+
+.checkout-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.empty-cart {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    padding: 50px 0;
+    font-size: 1.1rem;
+}
+
+/* Category styles */
+#catalog-page-wrapper .category-block { 
+    margin-bottom: 50px !important; 
+    scroll-margin-top: 100px;
+}
+#catalog-page-wrapper .category-block h2 { 
+    font-size: 1.6rem !important; 
+    color: var(--teal) !important; 
+    margin-bottom: 20px !important; 
+    display: flex !important; 
+    align-items: center !important; 
+    gap: 10px !important; 
+}
+
+/* Scroll styles for non-Drop2Data sections */
+.scroll-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.scroll-arrow {
+    background: rgba(52, 199, 179, 0.2);
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    backdrop-filter: blur(4px);
+    z-index: 5;
+}
+
+.scroll-arrow:hover {
+    background: var(--teal);
+    color: var(--navy);
+    transform: scale(1.05);
+}
+
+#catalog-page-wrapper .horizontal-scroll {
+    display: flex !important; 
+    gap: 20px !important; 
+    overflow-x: auto !important; 
+    padding-bottom: 20px !important;
+    scroll-behavior: smooth !important;
+    cursor: grab !important;
+    flex: 1;
+}
+
+#catalog-page-wrapper .horizontal-scroll::-webkit-scrollbar { height: 6px !important; }
+#catalog-page-wrapper .horizontal-scroll::-webkit-scrollbar-thumb { 
+    background: var(--teal) !important; 
+    border-radius: 10px !important; 
+}
+
+/* Drop2Data section - no arrows, grid layout */
+.drop2data-section .drop2data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 10px 0;
+}
+
+#catalog-page-wrapper .product-card {
+    flex: 0 0 280px !important;
+    background: var(--bg-card) !important; 
+    backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    border-radius: 20px !important; 
+    overflow: hidden !important; 
+    transition: 0.3s !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.drop2data-section .product-card {
+    flex: none !important;
+    width: 100%;
+}
+
+#catalog-page-wrapper .product-card:hover { 
+    transform: translateY(-5px) !important; 
+    border-color: var(--teal) !important; 
+    background: var(--bg-card-light) !important; 
+}
+
+#catalog-page-wrapper .card-img { 
+    width: 100% !important; 
+    height: 200px !important; 
+    background: #fff !important; 
+    overflow: hidden !important;
+}
+
+#catalog-page-wrapper .card-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    padding: 10px !important;
+}
+
+#catalog-page-wrapper .card-body { 
+    padding: 20px !important; 
+    text-align: center !important; 
+    display: flex !important; 
+    flex-direction: column !important; 
+    justify-content: space-between !important; 
+    flex-grow: 1 !important;
+}
+
+#catalog-page-wrapper .card-body h3 { 
+    font-size: 1.05rem !important; 
+    margin-bottom: 10px !important; 
+    color: var(--text-main) !important; 
+    height: 3rem !important; 
+    overflow: hidden !important; 
+}
+
+#catalog-page-wrapper .price { 
+    color: var(--teal) !important; 
+    font-weight: bold !important; 
+    font-size: 1.2rem !important; 
+    display: block !important; 
+    margin-bottom: 15px !important; 
+}
+
+#catalog-page-wrapper .product-btn {
+    width: 100% !important; 
+    padding: 12px !important; 
+    border: none !important; 
+    border-radius: 8px !important;
+    background: var(--teal) !important; 
+    color: var(--navy) !important; 
+    font-weight: bold !important; 
+    cursor: pointer !important;
+    text-decoration: none !important; 
+    display: inline-block !important;
+    transition: 0.2s;
+}
+
+.product-btn.add-to-cart {
+    background: transparent;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+}
+
+.product-btn.add-to-cart:hover {
+    background: var(--teal);
+    color: var(--navy);
+}
+
+/* Highlight for Drop2Data section */
+.drop2data-section .product-card {
+    border: 2px solid var(--teal);
+    box-shadow: 0 0 15px rgba(52, 199, 179, 0.3);
+}
+
+@media (max-width: 900px) {
+    #catalog-page-wrapper .product-sidebar { width: 80px !important; }
+    #catalog-page-wrapper .product-sidebar span, 
+    #catalog-page-wrapper .product-sidebar h2 { display: none !important; }
+    #catalog-page-wrapper .main-content { 
+        margin-left: 80px !important; 
+        width: calc(100% - 80px) !important; 
+    }
+    
+    .scroll-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+    
+    .cart-panel {
+        width: 300px;
+    }
+}
+</style>
+</head>
+<body style="padding-top: 50px;">
+  <!-- NAVBAR -->
+<div id="navbar-container"></div>
+    <div id="catalog-page-wrapper">
+    <aside class="product-sidebar">
+        <h2> </h2>
+        <div class="cat-menu">
+            <div class="cat-item active" onclick="scrollToCat(event,'all')"><i class="fas fa-th-large"></i> <span>All Items</span></div>
+            <div class="cat-item" onclick="scrollToCat(event,'drop2data')"><i class="fas fa-droplet"></i> <span>Drop2Data</span></div>
+            <div class="cat-item" onclick="scrollToCat(event,'iot')"><i class="fas fa-microchip"></i> <span>IoT Monitoring</span></div>
+            <div class="cat-item" onclick="scrollToCat(event,'filter')"><i class="fas fa-filter"></i> <span>Purification</span></div>
+            <div class="cat-item" onclick="scrollToCat(event,'eco')"><i class="fas fa-seedling"></i> <span>Eco-Saving</span></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="header-box">
+            <div class="search-bar">
+                <input type="text" placeholder="Search products..." onkeyup="search(this.value)">
+            </div>
+            <div class="cart-container">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="shop-display"></div>
+    </main>
+    </div>
+
+    <!-- Shopping Cart Panel -->
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal">
+            <span>Total:</span>
+            <span>0 LE</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Place Order</button>
+    </div>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        
+        function toggleCart() {
+            document.getElementById('cartPanel').classList.toggle('open');
+            updateCartDisplay();
+        }
+        
+        function addToCart(product) {
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    photo: product.photo,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            updateCartDisplay();
+            
+            // Show brief feedback
+            const btn = event?.target;
+            if (btn) {
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Added';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 1000);
+            }
+        }
+        
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            updateCartDisplay();
+        }
+        
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+        
+        function updateCartDisplay() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartTotalSpan = document.getElementById('cartTotal').querySelector('span:last-child');
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="empty-cart"><i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 15px;"></i><br>Your cart is empty</div>';
+                cartTotalSpan.textContent = '0 LE';
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-img">
+                            <img src="${item.photo}" onerror="this.src='https://via.placeholder.com/60x60?text=Product'">
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${item.price.toLocaleString()} LE</div>
+                            ${item.quantity > 1 ? '<div style="color: #34c7b3; font-size: 0.9rem;">Qty: ' + item.quantity + '</div>' : ''}
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            });
+            
+            cartItemsDiv.innerHTML = html;
+            cartTotalSpan.textContent = total.toLocaleString() + ' LE';
+        }
+        
+        // ===== COMPLETELY FIXED CHECKOUT FUNCTION =====
+        // This version avoids the {{#each}} loop issue by using pre-formatted HTML
+        function checkout() {
+    if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+
+    const userData = JSON.parse(localStorage.getItem('user')) || JSON.parse(localStorage.getItem('tempUser'));
+    if (!userData || !userData.email) {
+        alert('Please log in to place an order');
+        window.location.href = 'signup.html';
+        return;
+    }
+
+    const checkoutBtn = document.querySelector('.checkout-btn');
+    const originalText = checkoutBtn.textContent;
+    checkoutBtn.textContent = 'Processing...';
+    checkoutBtn.disabled = true;
+
+    emailjs.init("vmCVozQfwUPU3Fobv");
+
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const shippingCost = 0;
+    const totalAmount = subtotal + shippingCost;
+    const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
+
+    // FIXED: Generating a clean, single-line HTML string for the admin email
+    let orderItemsHtml = "";
+    cart.forEach(item => {
+        const itemSubtotal = (item.price * item.quantity).toLocaleString();
+        // Minified string with single quotes for styles to avoid JSON escape errors
+        const row = `<div style='background:rgba(255,255,255,0.02);border-radius:8px;padding:12px;margin-bottom:8px;border-left:3px solid #34c7b3;'><div style='display:flex;justify-content:space-between;align-items:start;'><div style='flex:1;'><div style='color:#fff;font-weight:500;margin-bottom:4px;'>${item.name}</div><div style='display:flex;gap:16px;font-size:13px;'><span style='color:#aaa;'>Qty: <span style='color:#34c7b3;font-weight:600;'>${item.quantity}</span></span><span style='color:#aaa;'>Unit: <span style='color:#fff;'>${item.price.toLocaleString()} LE</span></span></div></div><div style='color:#34c7b3;font-weight:600;'>${itemSubtotal} LE</div></div></div>`;
+        orderItemsHtml += row;
+    });
+
+    const now = new Date();
+    const orderDate = now.toLocaleDateString();
+    const orderTime = now.toLocaleTimeString();
+    const orderId = 'ORD-' + Date.now().toString().slice(-8);
+
+    const commonParams = {
+        to_email: 'drop2data@gmail.com', // Admin email
+        customer_name: userData.name || 'Customer',
+        customer_email: userData.email,
+        customer_phone: userData.phone || 'N/A',
+        customer_region: userData.region || 'N/A',
+        order_date: orderDate,
+        order_time: orderTime,
+        order_id: orderId,
+        item_count: itemCount.toString(),
+        order_items_display: orderItemsHtml, // The HTML variable
+        subtotal: subtotal.toLocaleString(),
+        shipping_cost: shippingCost.toLocaleString(),
+        total_amount: totalAmount.toLocaleString()
+    };
+
+    // Send Customer Email
+    emailjs.send('service_4e8pkvp', 'template_8ih6tn7', {
+        ...commonParams,
+        to_email: userData.email,
+        order_items: cart.map(i => `${i.name} (x${i.quantity})`).join(', ') // Simple text for customer
+    })
+    .then(() => {
+        // Send Admin Email
+        return emailjs.send('service_4e8pkvp', 'template_z4slqqq', commonParams);
+    })
+    .then(() => {
+        alert('🎉 Order placed successfully!');
+        cart = [];
+        updateCartCount();
+        updateCartDisplay();
+        toggleCart();
+    })
+    .catch((err) => {
+        console.error('Email Error:', err);
+        alert('Order processed, but notification failed.');
+    })
+    .finally(() => {
+        checkoutBtn.textContent = originalText;
+        checkoutBtn.disabled = false;
+    });
+}
+
+        const products = [
+            // Drop2Data Products (placeholder - will appear first)
+            { id: 101, name: "Drop2Data Smart Water Meter", price: 1200, cat: "drop2data", photo: "assets/water meter.jpeg", buyUrl: "#", placeholder: true },
+            { id: 102, name: "Drop2Data Smart Pen", price: 1000, cat: "drop2data", photo: "assets/water pen.jpeg", buyUrl: "#", placeholder: true },
+            
+            // Regular products
+            { id: 1, name: "Flume 2 Smart Water Monitor", price: 11415, cat: "iot", photo: "https://m.media-amazon.com/images/I/71QwYtdcCaL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Flume-Smart-Water-Monitor-Detector/dp/B08DX6MP8X/ref=sr_1_2_sspa?dib=eyJ2IjoiMSJ9.Zu-kiIClVGMCjV_8vkcgYt3r3yOANi4bDWTj5JVL8w0gTkT3cWCgnx5TYn7bA7Faa7TG5w7G_okwVqRBKlkI6NiBbgyrByvEpVpqjYFjjils9ep6TGmJ7ktVJw8AkphmYjfGG8yBVbCCCchkKwNFmhrjLe7W0xYsR-cwi0x3Cv79sZCYnhVrFveGn3AGWaZFj7bAOyDu540QklR09VyGpZq_cEyYbX6pmMcZBcdZBETt9a8xMjt5JRziapmKcF2iGmVCnN5qWi5H-v5Jzcv8_IGyIdBAXRXqE_8brKAvO2U.5516aWQ1bT1w8hBt3cyVqPb7DpdcESuNDJUAdyN6ur8&dib_tag=se&keywords=Flume+2+Smart+Water+Monitor&qid=1772811973&sr=8-2-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1" },
+            { id: 2, name: "Moen Flo Smart Water Shut Off", price: 29061, cat: "iot", photo: "https://m.media-amazon.com/images/I/71b1egbwQRL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Moen-900-001-4-Inch-Smart-Shutoff/dp/B00C03D01Q/ref=sr_1_2_sspa?dib=eyJ2IjoiMSJ9.ioi8fc03ViGdRipxsZfzIMslA8lI2q_fBltNFcOSWN8QJ0kseXdSu52ymX5eg6Zsqk3IK4dAXn8vujd-YDWldqa-7U1aZXMKtEeV_DTUyLrNYV6LQlAR1FCzbG1nTpTUSTz7Zay-CP-SOd8VrMNVliTYbA0OLHnI1v4b6-JzYRLHFCuhhaVKrWH4hwpaeLLgXbVCgTVoshT0dHKCSNTiVSVv-R-a-SN_9aQj-o3Y_Wkm669PApmGdjsUbX2GR7GmdL60IEFeLEaPQ8Z3qbvs29nrPo8v37zeHTDLEphvjFQ.FMe3RpfdEBlsKRdx0V8aM6LglgyvNfMFkt9nffIz5MU&dib_tag=se&keywords=Moen+Flo+Smart+Water+Shutoff&qid=1772812160&sr=8-2-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1" },
+            { id: 3, name: "Govee WiFi Water Leak Detector", price: 1146, cat: "iot", photo: "https://m.media-amazon.com/images/I/61tR2TIHaWL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Govee-Adjustable-Notifications-Detector-Bedrooms/dp/B095STF6FG/ref=sr_1_6?dib=eyJ2IjoiMSJ9.a3DRf8h1dbhmQ_nWDxNUOngTi_Kchk-79kO7GHVtihlSL1EjvoYmM326peYSnhaXak6CQ_E74AuAkqjb85c-GJ1QkB2fgm8QEDvs1PZH9xosH0iP7FSlOG5rFtV5qcxpTZtnlxnWVVihUk57imPbrrN0m_vl1qfn_uLX4ZFi28mZn9XuwP4yzy3jDWHhQ_VaHY_xoFQd7fvr2RvsUv5s35hoy9Rh3oszMtUK-AzyeNJ97iE-wNUoXh9qhDP_v2jOEaUFl3pb05MKIZHk0eVDBYCD7ShN9F4cOkTnLAq9NBM.OM8X1_fElkRykaaJ-xVOlz9j-86lUgtCX-eiyutxBwU&dib_tag=se&keywords=Govee%2BWiFi%2BWater%2BLeak%2BDetector&qid=1772812200&sr=8-6&th=1" },
+            { id: 9, name: "RESTMO Smart Water Flow Meter", price: 2492, cat: "iot", photo: "https://m.media-amazon.com/images/I/714gJH5AuHL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Backlight-Measuring-Consumption-Watering-Sprinklers/dp/B0FG7SKZ45/ref=sr_1_8?dib=eyJ2IjoiMSJ9.8_ViUoFKowl_G3DPRRX5JcGuOXt79Q8IZf-ctgKX1A-JH4kvc4Pm3fALUKyDFWRNx6CSh1G-UxC50jUCSD2qTaimhRwa9ChW87rEr3LvFRXHoDGJepucbpYg_Fj8ZMh3Bpky0YD1JUk1bZZ8itARqXaTfkRdauYfimRvt1BbLu5hOaew7R1RGJE5F_Y3ufo259SC5yoBKusUc2C0qsp1AJubR4MLlG43-HdFpH33Tz-P6jD8lEX6InF_tUz4dgRPlTLE59P6TZ3JNwEv0rOTE-XbhpaUC4Ujxz0EgWChzAU.oAiKYjFLgIZVGjdfO-ZIFaw8HosQc7_ik7hvHVqNcF8&dib_tag=se&keywords=StreamLabs%2BSmart%2BHome%2BWater%2BMonitor&qid=1772812250&sr=8-8&th=1" },
+            { id: 10, name: "Phyn Plus Smart Water Assistant", price: 28912, cat: "iot", photo: "https://m.media-amazon.com/images/I/61xjC+M+cbL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Smart-Water-Assistant-Shutoff-Phyn/dp/B0DZ9SBCPX/ref=sr_1_1?dib=eyJ2IjoiMSJ9.0RWFem8KGQehDL1MgrpsdH9PLYPWUedCja_KFzW-819xwkdNvZySadxPTG8vRsaus4ktBsUHkcH4QYAaJWw0Uv2CVkYq93yot0kpVoyyh5s.YA32_DG6AhaLwVYlkExCbiu4lWMH_Rdy5_50Rz9EJCQ&dib_tag=se&keywords=Phyn+Plus+Smart+Water+Assistant&qid=1772812419&sr=8-1" },
+
+            { id: 4, name: "Waterdrop G3 P800 Tankless RO", price: 27267, cat: "filter", photo: "https://m.media-amazon.com/images/I/61BJbf0OBjL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Waterdrop-Reverse-Osmosis-WD-G3P600-RO-Tankless/dp/B0C3D45YZZ/ref=sr_1_6_so_WATER_PURIFICATION_UNIT?dib=eyJ2IjoiMSJ9.tV4zC_yki7NMeKd3CV7ra-2q4di_qbbwJeOAMUacWHw9--FjRuKpYsXdbtZZTA0CmNLDu3Y5MOSuVW1tP5I-LGe1wlMDReMWzoE0Hy5ZkDF_wHHmXIqwwH48Y5fg9jJGjekoZzO6JkEnOLILB-hruDiZSHKc4Ok7Ae0GsNoCs1uTt2PdUkTEo6FG7Z9efh5SKta0Wtx6VgGT8AB93yCHqWn06KqiYjCrjjyJIf6aaBiph5SfyWixZIMCFFEfhlBN.u4VtJiF3OfKcP7HeRA5JJSjGPEaiaqir93UwFpfAios&dib_tag=se&keywords=Waterdrop+G3+P800+Tankless+RO&qid=1772812687&sr=8-6" },
+            { id: 5, name: "Lutrace 40W UV Sterilizer", price: 1644, cat: "filter", photo: "https://m.media-amazon.com/images/I/415i6proIiL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Ultraviolet-Classic-40W-Gamma-Compatible/dp/B0DNNNTD6D/ref=sr_1_5?dib=eyJ2IjoiMSJ9.rznwxAt_L8YKjQvyXgvgWxlWr4Fkl9bZqXJ3j0zFqjhLoBq9c1-7c0BPjy0R0o7lsQfuID9cRqqAPB1j_bEB7h36YXVtmIp5_rDLuhMFajhzeY0nW6B7d4Mx6Cdlxn0og5fYcUPy_-U4aaGuLTABzR2wdlD4xsLPXDA7ZVBeO0kCMZWaY_kEF8MeMPFIVC70pCzEGMSeFdQdKksSg3A1lceu226dKeg6zUGAxkg8n_SGfLc0tbk5SBvhN-SsHJm6DtDhyyYrJpcmWS9l46Dq0eq7HnYkk6l_9TItzCcdtF0.Uh-mh0aWdu31eDYuP4jS-AURmMiY0aCUy8PmUiyNzZo&dib_tag=se&keywords=AUECOOR+40W+UV+Sterilizer&qid=1772812776&sr=8-5" },
+            { id: 6, name: "Brita Elite Faucet Filter", price: 1579, cat: "filter", photo: "https://m.media-amazon.com/images/I/7194P7DgWPL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/No-Wait-Filtration-Multi-Use-Kitchens-Bathrooms/dp/B082TJ7XRV/ref=sr_1_2?dib=eyJ2IjoiMSJ9.NEvXDe8iUTy0DQ-ckmPhfig7-Ur9aHd9vzGvJKDTTc2tXg6k1ntDVv8P83kcidYpH0-j_Xk3dHYzGksACClPqMcyeW352-lf-niv9MqUS62xI90goweOy_djFuSB8LolzGzME5DOhILqrfDv8pDIx5s03ftN4aaMTzwedhLJb3f1tTH86OCw3XWL82GFJUXdRhxuVA8h_p4R4_8o8Hq6Qe2wE_RtYR2qgffyyf12b4WUSkvqZYf-ws2BPAm8bgjVXq5yvmrPAhIDds1pZhGXcAXoGaZqPWyZH3GxtUurBYI.7ZIdOaoyk5k6j8TR0uuxUY93JAMFUf854MCcdlMtuxQ&dib_tag=se&keywords=Brita%2BElite%2BFaucet%2BFilter&qid=1772815451&sr=8-2&th=1" },
+            { id: 11, name: "iSpring RCC7P High Capacity RO", price: 10965, cat: "filter", photo: "https://m.media-amazon.com/images/I/813C8Lx1nyL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/iSpring-5-Stage-Prestige-Drinking-Certified/dp/B003XELTTG/ref=sr_1_2_sspa?dib=eyJ2IjoiMSJ9.jvErm5JVCkl5GAal_biHBWk3_nmJAPC57tvlCzIWt4ozfMKQrXHdMuYAYrOxQNPmUUEL70xIh-lFyBwCh096MRUV3lTMQU1kq8WOUzQmsf8EXTLLM98gY-5hVdhm9l1i6nYWXub8G0FwihUy2X3zU-4py9A4sDd78tMuThBprLw32ZhPdTfZMkkMQVk9Q85qjzQ5VEtwITglkvc4pTVwMtCzUfsU6BABg_CNpZts6it21pxg_6Zf_mBQ-VaXIvUWujw6gvzq9xlXLooBUMiwFKo9lxImXi7OR9eZo9h-ZEo.oRwZ8JyjfELcnLa84bGaUfIyhtjt0oR4eDiwZjUzNEw&dib_tag=se&keywords=iSpring%2BRCC7P%2BHigh%2BCapacity%2BRO&qid=1772815580&sr=8-2-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1" },
+            { id: 12, name: "Sawyer Squeeze Water Filter System", price: 2232, cat: "filter", photo: "https://m.media-amazon.com/images/I/71PlK2Jo5uL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Sawyer-Products-SP129-Filtration-Squeezable/dp/B00B1OSU4W/ref=sr_1_1_sspa?dib=eyJ2IjoiMSJ9.HGIVzzoSG6Ox3lKJtHIKkTavwEerAngs-gq1CN-oZPAWTVErPpp-DEh0mSbGsu82M9PzV0GTCuwXgurcPkkbIeXsVjnu9XhCjs3jjmingv0u8_ZsjxmiiTki7s_JB47GIH6TYtAWqaPU3RqoxItHOh5rVshbbG5BLtANgdxvK5LcfpYp25mDCIt7VcLIryfQv1g6SPSKzIaS60SgjQ0WNRviEmbT9Qe9Eu8pnyvia4fnJLQ6yXOUEdf_98dMGkrnreDCj_ey_Lvdl_c_P8JtHhnlbMuWc_d4YJ1JeV2wyQQ.Hi2TooJ9EpFFhf8BYamLBSIGyAFg5XJpgBQLb8vIduw&dib_tag=se&keywords=Sawyer%2BSqueeze%2BWater%2BFilter%2BSystem&qid=1772815660&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1&psc=1" },
+
+            { id: 7, name: "Rachio 3 Smart Sprinkler System", price: 9920, cat: "eco", photo: "https://m.media-amazon.com/images/I/71asdFrVrlL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Rachio-Smart-Sprinkler-Controller-8-Zone/dp/B07CZ864Y9/ref=sr_1_1_sspa?dib=eyJ2IjoiMSJ9.LUpR2oKOIZ8Ek8MD9bgQ-_k5CnyhNQulHNxJVSbUGYfEzBPib1uWHdEOMcaLmoxQmMUPSq2oYfBYnzhuKMLI1oEyXRWfjm1VI2TtPQ0y_QZMs_3LuMIOsfW4OwnGWMqfWbl75JCk8Ix307I4VG2O66lSq8DVOWBjB8DedF0cYrYqjUvWXXLn3auhrbUADHbgYOZHOwYsNDs25-XIY7vbWBG9iyJklX2Nnoz7x6Jn0izweimhEjGYEj4ppipP4RJV0Y-S8b3MHkboLTQCH1soRsa4OrESVHkhi_Kt3kO3WmY.nWb-rtLbM8nB_Pzq9pTBdX3Ys5mMEXKasYVUCIINZ-U&dib_tag=se&keywords=Rachio+3+Smart+Sprinkler+System&qid=1772815801&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1" },
+            { id: 8, name: "Niagara Low Flow Showerhead", price: 795, cat: "eco", photo: "https://m.media-amazon.com/images/I/711POwdClpL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Niagara-Conservation-N2615CH-Efficiency-Showerhead/dp/B004UA5EHK/ref=sr_1_2?dib=eyJ2IjoiMSJ9.Kme1rN3BrM9uy0-rgAc7_ViA-SQbD8jne37HJKy64pXiDIWZhMHllqJaQWj8rtrREazEgFjUpWx9_O0HXFwDgFA9VdYC7AXyaK8CCzk0zEqWy2iyx4ngTIxDhms9vJ6MdlXViElk7BlqHcfV98ft7zG2-TvsFDgqYOZz_cUko4yCm-K_lHCb8aL6EGnyoSuJ0zGFCYc7uwM8dIQQy-IBmE8HpI2Wd1aifOp_lXpheFocPKwAv2jHmgzutNeHcRiYmn4dEjVDWHD3tjGTZAy8ZaPzYIpJsy_V20uoTk7wtc0.Estwl4f9_t67_4tX2PGpBwrm9DK_8l3GfNVRGo1XXtc&dib_tag=se&keywords=Niagara%2BLow%2BFlow%2BShowerhead&qid=1772815934&sr=8-2&th=1" },
+            { id: 13, name: "RAINPOINT WiFi Water Timer for Garden Hose", price: 3788, cat: "eco", photo: "https://m.media-amazon.com/images/I/61bFc0W+wzL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/RAINPOINT-Sprinkler-Ethernet-Connection-Weather-Based/dp/B0DQ98QRX1/ref=sr_1_2_sspa?keywords=RainMachine+Touch+HD-12+WiFi&qid=1772816007&sr=8-2-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9idGY&psc=1" },
+            { id: 14, name: "Orbit B-hyve Smart Hose Faucet", price: 3239, cat: "eco", photo: "https://m.media-amazon.com/images/I/61UCAo2HSBL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/Orbit-B-hyve-21004-Faucet-Compatible/dp/B0758NR8DJ/ref=sr_1_1?dib=eyJ2IjoiMSJ9._ohupyol3GE3yZPejuhWUsBTzfPuN0V6Uir17roE14UlbQSlIhXAAr0XAamWxlApNQdPuEH5ycgmSh5OwQORC00og_3xtj9_XO8Mwk7Hid0kJ217fUWz2vFp2fhu0e_nt03DqUFn0GW_WViz1Ui-J1k4xo9UclTnpDwbyX_RrUmEvAluHDFwOzv1ZvS5S32mSo-CXyxVZWUXgUJ9YxbA1UilaaNRYPsSlX3n29rNDUQN73nPdu21kHeJvRF813CNA6Oy_MR138sLC7g5meT-wVhIx3ez4j4EeDDYCYu5xx0.tqzF1c3qO29p-wprFvPBUIN5Q-uNIjlg6wou0tW0E_g&dib_tag=se&keywords=Orbit%2BB-hyve%2BSmart%2BHose%2BFaucet&qid=1772816137&sr=8-1&th=1" },
+            { id: 15, name: "ALEASHA Pull Down Spray Head", price: 846, cat: "eco", photo: "https://m.media-amazon.com/images/I/71R8QLL12eL._AC_UL480_QL65_.jpg", buyUrl: "https://www.amazon.com/ALEASHA-3-Function-Adapters-Replacement-Compatible/dp/B0DNM5CPFL/ref=sr_1_5_sspa?keywords=Altered%2BNozzle%2BDual%2BFlow%2BEco%2BFaucet&qid=1772816219&sr=8-5-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9idGY&th=1" }
+        ];
+
+        function render(data) {
+            const display = document.getElementById('shop-display');
+            display.innerHTML = '';
+            
+            if (data.length === 0) {
+                display.innerHTML = '<h3 style="text-align:center; padding-top:50px;">No products found matching your search.</h3>';
+                return;
+            }
+
+            // Define categories with Drop2Data first
+            const categories = [
+                { id: 'drop2data', name: 'Drop2Data Products', icon: 'fa-droplet' },
+                { id: 'iot', name: 'Monitoring & IoT', icon: 'fa-wifi' },
+                { id: 'filter', name: 'Purification Systems', icon: 'fa-shield-alt' },
+                { id: 'eco', name: 'Saving & Irrigation', icon: 'fa-hand-holding-water' }
+            ];
+
+            categories.forEach(cat => {
+                const catProducts = data.filter(p => p.cat === cat.id);
+                if (catProducts.length === 0) return;
+                
+                const section = document.createElement('div');
+                section.className = 'category-block';
+                section.id = `section-${cat.id}`;
+                
+                // Add special class for Drop2Data section
+                if (cat.id === 'drop2data') {
+                    section.classList.add('drop2data-section');
+                    
+                    // Drop2Data section - grid layout without arrows
+                    section.innerHTML = `
+                        <h2><i class="fas ${cat.icon}"></i> ${cat.name}</h2>
+                        <div class="drop2data-grid">
+                            ${catProducts.map(p => `
+                                <div class="product-card">
+                                    <div class="card-img"><img src="${p.photo}" onerror="this.src='https://via.placeholder.com/280x200?text=Image+Unavailable'"></div>
+                                    <div class="card-body">
+                                        <h3>${p.name}</h3>
+                                        <span class="price">${p.price.toLocaleString()} LE</span>
+                                        <button class="product-btn add-to-cart" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")})'>Add to Cart</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    // Other categories - with arrows
+                    const scrollId = `scroll-${cat.id}-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`;
+                    
+                    section.innerHTML = `
+                        <h2><i class="fas ${cat.icon}"></i> ${cat.name}</h2>
+                        <div class="scroll-section">
+                            <div class="scroll-arrow left-arrow" data-scroll="${scrollId}" dir="left"><i class="fas fa-chevron-left"></i></div>
+                            <div class="horizontal-scroll" id="${scrollId}">
+                                ${catProducts.map(p => `
+                                    <div class="product-card">
+                                        <div class="card-img"><img src="${p.photo}" onerror="this.src='https://via.placeholder.com/280x200?text=Image+Unavailable'"></div>
+                                        <div class="card-body">
+                                            <h3>${p.name}</h3>
+                                            <span class="price">${p.price.toLocaleString()} LE</span>
+                                            <a href="${p.buyUrl}" target="_blank" class="product-btn">Buy Now</a>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="scroll-arrow right-arrow" data-scroll="${scrollId}" dir="right"><i class="fas fa-chevron-right"></i></div>
+                        </div>
+                    `;
+                }
+                
+                display.appendChild(section);
+            });
+            
+            // Enable drag scrolling for horizontal-scroll sections only
+            enableHorizontalScroll();
+            
+            // Attach arrow listeners for non-Drop2Data sections
+            document.querySelectorAll('.scroll-arrow').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    const dir = this.getAttribute('dir');
+                    const targetId = this.dataset.scroll;
+                    const container = document.getElementById(targetId);
+                    if (!container) return;
+                    const scrollAmount = 300;
+                    if (dir === 'left') {
+                        container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                    } else {
+                        container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        function scrollToCat(event, id) {
+            document.querySelectorAll('.cat-item').forEach(i => i.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            if(id === 'all') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const target = document.getElementById(`section-${id}`);
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function search(query) {
+            const filtered = products.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
+            render(filtered);
+        }
+
+        function enableHorizontalScroll() {
+            document.querySelectorAll(".horizontal-scroll").forEach(scroll => {
+                let isDown = false; 
+                let startX; 
+                let scrollLeft;
+                
+                scroll.onmousedown = e => {
+                    isDown = true; 
+                    startX = e.pageX - scroll.offsetLeft; 
+                    scrollLeft = scroll.scrollLeft;
+                    scroll.style.cursor = 'grabbing';
+                };
+                
+                scroll.onmouseleave = () => { 
+                    isDown = false; 
+                    scroll.style.cursor = 'grab'; 
+                };
+                
+                scroll.onmouseup = () => { 
+                    isDown = false; 
+                    scroll.style.cursor = 'grab'; 
+                };
+                
+                scroll.onmousemove = e => {
+                    if(!isDown) return; 
+                    e.preventDefault();
+                    const x = e.pageX - scroll.offsetLeft;
+                    const walk = (x - startX) * 2; 
+                    scroll.scrollLeft = scrollLeft - walk;
+                };
+            });
+        }
+        
+        // Initial render
+        render(products);
+    </script>
+
+<div id="footer-container"></div>
+
+<link rel="stylesheet" href="/css/components.css">
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script src="/js/load-components.js"></script>
+<script src="/js/navbar.js"></script>
+<script src="/js/footer.js"></script>
+
+<script>
+  (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="_ugSacJw4DmGuOGzHNsWD";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+</body>
+</html>

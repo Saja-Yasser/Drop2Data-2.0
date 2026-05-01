@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drop2Data | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+<style>
+    /* Scroll control */
+    html.no-scroll,
+    body.no-scroll {
+      overflow: hidden !important;
+      height: 100%;
+    }
+
+    /* ============================= */
+    /* COLORS */
+    /* ============================= */
+    :root {
+      --navy: #000820;
+      --primary-blue: #003354;
+      --teal: #34c7b3;
+      --offwhite: #f8f8f8;
+      --pink: #ffc0cb;
+      --text-gray: #cbd5e0;
+      --footer-bg: #003369;
+    }
+
+    button.dropbtn {
+      margin-top: 0px;
+    }
+
+    button#themeToggle.btn.btn-secondary {
+      margin-top: 0px;
+    }
+
+  </style>
+  <!-- NAVBAR -->
+  <div id="navbar-container"></div>
+
+  <main class="container">
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary">
+      <div class="card">
+        <p class="label">Today's Usage</p>
+        <h2>120 L</h2>
+        <span class="positive">↓ 8% from yesterday</span>
+      </div>
+      <div class="card">
+        <p class="label">Water Quality</p>
+        <h2 class="safe">SAFE </h2>
+        <span>pH 7.2 · Turbidity Low</span>
+      </div>
+      <div class="card">
+        <p class="label">Eco Score</p>
+        <h2 id="ecoScore">78 / 100</h2>
+        <progress value="78" max="100"></progress>
+      </div>
+      
+    </section>
+
+    <!-- WATER STORY -->
+    <section class="story">
+      <p id="waterStory"></p>
+    </section>
+
+    <!-- USAGE GRAPH -->
+    <section class="panel">
+      <h3>Water Usage This Week</h3>
+      <canvas id="usageChart" height="200"></canvas>
+    </section>
+
+    </section>
+<br>
+    <!-- ALERTS & AI -->
+   <div class="alerts">
+
+  <div class="alert success">
+    <span class="icon">✔</span>
+    <p>No chemical risk detected today</p>
+  </div>
+
+  <div class="alert warning">
+    <span class="icon">!</span>
+    <p>Usage increased by 10% this week</p>
+  </div>
+
+  <div class="alert danger">
+    <span class="icon">✖</span>
+    <p>Leak risk detected in kitchen pipe</p>
+  </div>
+
+</div>
+
+</div>
+
+      </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ECO PLANT -->
+    <section class="plant-card">
+      <p>Your Eco Plant</p>
+      <div id="plant">🌱</div>
+      <small>Grows as your habits improve</small>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+
+<!-- WATER SAVING TIPS -->
+<section class="tips-footer">
+  <div class="tips-box">
+    <h3> Water Saving Tips</h3>
+    <ul>
+      <li> Take shorter showers (save up to 15L/day)</li>
+      <li> Fix leaking faucets immediately</li>
+      <li> Reuse washing water for cleaning floors</li>
+      <li> Turn off the tap while brushing teeth</li>
+      <li> Water plants early morning or at night</li>
+    </ul>
+  </div>
+</section>
+<br><br><br>
+
+  <script>
+
+    // Handle page load scroll restoration
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    window.addEventListener("load", () => {
+      window.scrollTo(0, 0);
+    });
+  </script>
+
+    <div id="footer-container"></div>
+
+    <link rel="stylesheet" href="/css/components.css">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="/js/load-components.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/footer.js"></script>
+    <script src="/js/awareness.js"></script>
+
+<script>
+  (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="_ugSacJw4DmGuOGzHNsWD";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+</body>
+</html>

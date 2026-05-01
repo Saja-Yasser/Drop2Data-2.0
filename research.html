@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drop2Data | Water Research</title>
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+ 
+</head>
+
+<body>
+  <!-- NAVBAR -->
+<div id="navbar-container"></div>
+
+<main class="research" style="padding: 70px;">
+<div class="wrapper"><h1>Global Water Research</h1>
+<p class="subtitle">
+Explore extensive data on drinking water, scarcity, pollution, climate impact, water technology, sanitation, ecosystems, agriculture, urban systems, and sustainable management.
+</p><div class="section">
+<h2>Global Water Snapshot</h2>
+<p>
+• 97.5% of Earth's water is saline; 2.5% freshwater.<br>
+• Only 0.7% of freshwater is easily accessible.<br>
+• 2.2 billion people lack safely managed drinking water.<br>
+• 4 billion people face severe water stress at least one month per year.<br>
+• Water demand expected to exceed supply by 40% by 2030.<br>
+• 785 million people still lack basic drinking water facilities globally.
+</p>
+</div><div class="section">
+<h2>Choose Research Topic</h2>
+<select onchange="loadTopic(this.value)">
+<option value="">-- Select Water Research Topic --</option>
+<option value="drinking">Drinking Water Access</option>
+<option value="scarcity">Water Scarcity & Stress</option>
+<option value="pollution">Water Pollution</option>
+<option value="agriculture">Agriculture & Irrigation</option>
+<option value="wastewater">Wastewater & Sanitation</option>
+<option value="groundwater">Groundwater Depletion</option>
+<option value="ecosystems">Aquatic Ecosystems</option>
+<option value="urban">Urban Water Systems</option>
+<option value="desalination">Desalination</option>
+<option value="technology">Smart Water Technology</option>
+<option value="climate">Climate Change & Water</option>
+<option value="health">Water & Public Health</option>
+<option value="policy">Water Policy & Governance</option>
+<option value="sdg6">SDG 6 – Clean Water & Sanitation</option>
+</select><div class="content" id="content">
+<div class="box" id="info"></div>
+<div class="box" id="stats"></div>
+<div class="box" id="links"></div>
+</div>
+</div>
+</div>
+</main>
+
+<script>
+function loadTopic(topic){
+if(topic===""){document.getElementById("content").style.display="none";return;}
+
+const data={
+drinking:{
+info:"• 1 in 4 people lack access to safe drinking water globally.<br>• Rural populations are disproportionately affected.<br>• Contaminated water causes hundreds of thousands of deaths annually.<br>• Contaminants: bacteria, arsenic, fluoride, nitrates.",
+stats:"• 485,000 deaths/year from unsafe water.<br>• 74% global population uses safely managed drinking water.",
+links:["https://www.who.int","https://www.unicef.org","https://www.unwater.org","https://ourworldindata.org/water"]},
+
+scarcity:{
+info:"• Scarcity driven by population growth, climate change, overuse.<br>• MENA & Sub-Saharan Africa most affected.<br>• Groundwater depletion is critical.",
+stats:"• 70% freshwater used in agriculture.<br>• 1.8B may face absolute scarcity by 2025.",
+links:["https://www.worldbank.org","https://www.fao.org","https://www.unesco.org","https://ourworldindata.org"]},
+
+pollution:{
+info:"• Industrial & agricultural pollution major sources.<br>• Plastics threaten rivers & lakes.<br>• Chemical runoff contaminates drinking water.",
+stats:"• 80% of wastewater discharged untreated.<br>• 1.4M deaths linked to polluted water/year.",
+links:["https://www.unep.org","https://www.epa.gov","https://www.who.int","https://www.sciencedirect.com/topics/earth-and-planetary-sciences/water-pollution"]},
+
+agriculture:{
+info:"• Largest consumer of freshwater.<br>• Inefficient irrigation wastes massive volumes.<br>• Water-intensive crops worsen scarcity.",
+stats:"• 70% freshwater for agriculture.<br>• Efficient irrigation reduces usage by 40%.",
+links:["https://www.fao.org","https://www.worldbank.org","https://www.unwater.org"]},
+
+wastewater:{
+info:"• Poor sanitation contaminates freshwater.<br>• Treated wastewater supports sustainability & agriculture.",
+stats:"• 3.6B people lack safely managed sanitation.<br>• Reuse can meet 15% urban demand.",
+links:["https://www.unesco.org","https://www.epa.gov","https://www.unwater.org"]},
+
+groundwater:{
+info:"• Over-extraction lowers water tables.<br>• Recharge rates declining.<br>• Invisible but vital water source.",
+stats:"• 50% of drinking water supplied by groundwater worldwide.",
+links:["https://www.usgs.gov","https://www.worldbank.org","https://www.unesco.org"]},
+
+ecosystems:{
+info:"• Rivers & wetlands support biodiversity.<br>• Dams & pollution disrupt aquatic ecosystems.",
+stats:"• 35% of wetlands lost since 1970.<br>• Biodiversity decline linked to water issues.",
+links:["https://www.worldwildlife.org","https://www.unep.org","https://www.iucn.org"]},
+
+urban:{
+info:"• Aging infrastructure & leaks increase losses.<br>• Urbanization raises water demand.",
+stats:"• Cities lose 25–30% water via leaks.<br>• Urban water stress rising.",
+links:["https://www.worldbank.org","https://www.unwater.org"]},
+
+desalination:{
+info:"• Converts seawater to freshwater.<br>• Energy-intensive; mainly Gulf countries use it.<br>• Helps water-stressed regions.",
+stats:"• 20,000+ desalination plants globally.<br>• Supplies 300+ million people.",
+links:["https://www.iea.org","https://www.nasa.gov","https://www.sciencedirect.com/topics/engineering/desalination"]},
+
+technology:{
+info:"• Smart meters detect leaks & optimize usage.<br>• AI predicts consumption & demand.<br>• IoT supports urban water systems.",
+stats:"• Reduces losses 15–20%.",
+links:["https://www.ibm.com/watson-iot","https://www.worldbank.org","https://www.sciencedirect.com/topics/engineering/smart-water"]},
+
+climate:{
+info:"• Climate change intensifies floods & droughts.<br>• Alters rainfall & snowpack.<br>• Extreme events disrupt water supply.",
+stats:"• 90% of climate disasters are water-related.<br>• Water-related disasters increased 50% in recent decades.",
+links:["https://www.ipcc.ch","https://www.nasa.gov","https://www.unwater.org"]},
+
+health:{
+info:"• Unsafe water spreads infectious diseases.<br>• Hygiene & sanitation depend on clean water access.",
+stats:"• 829,000 deaths/year from unsafe WASH.<br>• Children most affected.",
+links:["https://www.who.int","https://www.unicef.org"]},
+
+policy:{
+info:"• Water governance shapes access & sustainability.<br>• Regulations impact pollution control & allocation.",
+stats:"• Strong governance linked to better water outcomes.",
+links:["https://www.worldbank.org","https://www.un.org/waterforlifedecade/policy","https://www.unwater.org"]},
+
+sdg6:{
+info:"• SDG 6 aims for universal clean water & sanitation by 2030.<br>• Integrates sustainable management, hygiene, and equity.",
+stats:"• 2.2B people still lack safely managed drinking water.<br>• Global progress uneven.",
+links:["https://sdgs.un.org/goals/goal6","https://www.unwater.org/sdg6"]}
+};
+
+document.getElementById("content").style.display="grid";
+document.getElementById("info").innerHTML=`<h3>Research Insights</h3><p>${data[topic].info}</p>`;
+document.getElementById("stats").innerHTML=`<h3>Statistics</h3><p>${data[topic].stats}</p>`;
+document.getElementById("links").innerHTML=`<h3>Sources</h3><ul>${data[topic].links.map(l=>`<li><a href='${l}' target='_blank'>${l}</a></li>`).join('')}</ul>`;
+}
+</script>
+
+
+<div id="footer-container"></div>
+
+<link rel="stylesheet" href="/css/components.css">
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script src="/js/load-components.js"></script>
+<script src="/js/navbar.js"></script>
+<script src="/js/footer.js"></script>
+<script src="/js/awareness.js"></script>
+
+<script>
+  (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="_ugSacJw4DmGuOGzHNsWD";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+</body>
+</html>

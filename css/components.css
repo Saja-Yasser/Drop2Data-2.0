@@ -1,0 +1,566 @@
+/* ============================= */
+/* VARIABLES & RESET (Required for Navbar) */
+/* ============================= */
+:root {
+  --navy: #000820;
+  --primary-blue: #003354;
+  --teal: #34c7b3;
+  --offwhite: #f8f8f8;
+  --pink: #ffc0cb;
+  --text-gray: #cbd5e0;
+}
+
+/* ============================= */
+/* NAVBAR BASE */
+/* ============================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 15, 30, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(26, 188, 156, 0.15);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* LOGO */
+.navbar .logo {
+  font-weight: 900;
+  font-size: 1.7rem;
+  letter-spacing: 1px;
+  position: relative;
+  color: var(--offwhite);
+  text-decoration: none;
+}
+
+.navbar .logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--pink));
+  opacity: 0.6;
+  filter: blur(6px);
+}
+
+/* NAV CENTER (Desktop Links) */
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-center a,
+.dropbtn {
+  color: var(--offwhite);
+  font-weight: 600;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  padding: 0.3rem 0;
+  transition: color 0.3s ease;
+  font-size: 1rem;
+}
+
+.nav-center a::after,
+.dropbtn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--pink));
+  transition: width 0.3s ease;
+}
+
+.nav-center a:hover::after,
+.dropbtn:hover::after {
+  width: 100%;
+}
+
+.nav-center a:hover,
+.dropbtn:hover {
+  color: var(--teal);
+}
+
+/* ============================= */
+/* DROPDOWN MENU - Awareness Style */
+/* ============================= */
+
+/* Dropdown Container */
+.dropdown {
+    position: relative;
+}
+
+/* Dropdown Button */
+.dropbtn {
+    color: var(--offwhite);
+    font-weight: 600;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0.3rem 0;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+}
+
+/* Glow underline for dropdown button */
+.dropbtn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--pink));
+    transition: width 0.3s ease;
+}
+
+.dropbtn:hover::after {
+    width: 100%;
+}
+
+.dropbtn:hover {
+    color: var(--teal);
+}
+
+/* Dropdown Content */
+.dropdown-content {
+    position: absolute;
+    top: 160%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 200px;
+    padding: 12px;
+    background: rgba(10, 15, 30, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(26, 188, 156, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+/* Dropdown Content Links */
+.dropdown-content a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--offwhite);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-content a:hover {
+    background: rgba(26, 188, 156, 0.2);
+    color: white;
+    box-shadow: 0 0 15px rgba(26, 188, 156, 0.4);
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Optional: Add an invisible bridge to prevent menu from disappearing */
+.dropdown-content::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 25px;
+    background: transparent;
+    cursor: default;
+}
+
+/* ============================= */
+/* PROFILE BUTTON */
+/* ============================= */
+/* RIGHT SIDE NAV (Profile + Theme) */
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--offwhite);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  color: var(--offwhite);
+  padding: 0.6rem 1.4rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, var(--teal), var(--pink));
+  filter: blur(12px);
+  opacity: 0.5;
+  z-index: -1;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(26, 188, 156, 0.5);
+  text-decoration: none;
+}
+
+/* ============================= */
+/* HAMBURGER & MOBILE NAV */
+/* ============================= */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  width: 30px;
+  height: 22px;
+  position: fixed;
+  top: 25px;
+  right: 1.5rem;
+  z-index: 10001;
+}
+
+.hamburger span {
+  display: block;
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background: var(--offwhite);
+  border-radius: 9px;
+  transition: .25s ease-in-out;
+}
+
+.hamburger span:nth-child(1) { top: 0px; }
+.hamburger span:nth-child(2) { top: 10px; }
+.hamburger span:nth-child(3) { top: 20px; }
+
+.hamburger.active span:nth-child(1) { top: 10px; transform: rotate(135deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; left: -60px; }
+.hamburger.active span:nth-child(3) { top: 10px; transform: rotate(-135deg); }
+
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 85%;
+  max-width: 380px;
+  height: 100vh;
+  background: rgba(5, 10, 25, 0.95);
+  backdrop-filter: blur(25px);
+  display: flex;
+  flex-direction: column;
+  padding: 80px 30px;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10000;
+}
+
+.mobile-nav.active { transform: translateX(0); }
+
+/* RESPONSIVE VISIBILITY */
+@media (max-width: 768px) {
+  .nav-center, .desktop-nav { display: none; }
+  .hamburger { display: block; }
+}
+
+
+
+
+
+/* ============================= 
+   FOOTER STYLES (Combined)
+   ============================= */
+/* Footer Particles */
+#particles-footer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Site Footer */
+.site-footer {
+  background: linear-gradient(135deg, #000820, #003369);
+  color: var(--offwhite, #f8f8f8);
+  padding: 60px 20px 30px;
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-column h3 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: white;
+}
+
+.footer-column p,
+.footer-column a {
+  color: var(--text-gray, rgba(255, 255, 255, 0.7));
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: white;
+}
+
+/* ============================= 
+   CONTACT FORM (Glassmorphism)
+   ============================= */
+.footer-form {
+  min-width: 280px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.footer-form h3 {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  position: relative;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #4cafa2;
+  display: inline-block;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  outline: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+/* Fix for select dropdown colors */
+.contact-form select {
+  background: rgba(20, 30, 40, 0.9);
+  cursor: pointer;
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'white\'><path d=\'M7 10l5 5 5-5z\'/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+}
+
+.contact-form select option {
+  background-color: #1e2a36;
+  color: white;
+  padding: 10px;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: #4cafa2;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(76, 175, 162, 0.2);
+}
+
+.contact-form button {
+  padding: 14px 20px;
+  background: #4cafa2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(76, 175, 162, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 10px;
+}
+
+.contact-form button:hover {
+  background: #3d9c8f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 162, 0.4);
+}
+
+.contact-form button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(76, 175, 162, 0.3);
+}
+
+/* Success Message */
+#successMessage {
+  display: none;
+  margin-top: 15px;
+  padding: 12px;
+  background: rgba(76, 175, 162, 0.15);
+  border: 1px solid #4cafa2;
+  border-radius: 8px;
+  color: #4cafa2;
+  text-align: center;
+  font-weight: 500;
+  backdrop-filter: blur(5px);
+}
+
+/* ============================= 
+   SOCIAL LINKS
+   ============================= */
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-links a {
+  font-size: 1.4rem;
+  color: var(--offwhite, #f8f8f8);
+  transition: transform 0.2s ease, color 0.3s;
+  display: inline-block;
+  margin-bottom: 0;
+}
+
+.social-links a:hover {
+  color: #4cafa2;
+  transform: scale(1.2);
+}
+
+/* ============================= 
+   BOTTOM BAR
+   ============================= */
+.footer-bottom {
+  margin-top: 50px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  color: var(--text-gray, rgba(255, 255, 255, 0.5));
+  font-size: 0.9rem;
+}
+
+/* ============================= 
+   RESPONSIVE (Mobile)
+   ============================= */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .footer-column {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .social-links {
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  .social-links a {
+    font-size: 1.6rem;
+    margin: 0 10px;
+  }
+
+  .footer-form {
+    min-width: 100%;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 400px) {
+  .footer-form {
+    padding: 15px;
+  }
+  
+  .contact-form button {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
+}

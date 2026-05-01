@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop2Data | Water Challenge</title>
+    <!-- External Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --navy: #000820;
+            --primary-blue: #003354;
+            --teal: #34c7b3;
+            --offwhite: #f8f8f8;
+            --pink: #ffc0cb;
+            --text-gray: #cbd5e0;
+            --footer-bg: #003369;
+            --ideal-state: #003354;
+            --warning-state: #003354;
+            --high-consumption: #ffc0cb;
+            --background: #000820;
+            --card-background: #003354;
+            --text-main: #f8f8f8;
+            --text-muted: #cbd5e0;
+            --divider: #003369;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary-blue), var(--teal));
+            color: var(--offwhite);
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        header img {
+            max-width: 120px;
+            height: auto;
+            margin-bottom: 15px;
+            filter: brightness(1.2);
+        }
+
+        section {
+            margin: 20px auto;
+            padding: 25px;
+            background-color: var(--card-background);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(52, 199, 179, 0.1);
+            max-width: 1200px;
+        }
+
+        .ai-insight {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #00223a 100%);
+            border-left: 5px solid var(--teal);
+            border-top: 1px solid rgba(52, 199, 179, 0.3);
+            margin-top: 120px;
+        }
+
+        .ai-insight h3 {
+            color: var(--teal);
+            margin-bottom: 10px;
+        }
+
+        .score-card {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #001a2f 100%);
+            border: 2px solid var(--teal);
+        }
+
+        .score-card h2 {
+            font-size: 2.8em;
+            margin: 10px 0;
+            color: var(--offwhite);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--offwhite);
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .badge.high {
+            background: linear-gradient(to right, #ff6b6b, #ffc0cb);
+        }
+
+        .badge.ideal {
+            background: linear-gradient(to right, var(--teal), #2aa593);
+        }
+
+        .badge.perfect {
+            background: linear-gradient(to right, #ffd166, #ffb347);
+        }
+
+        button {
+            background: linear-gradient(to right, var(--teal), #2aa593);
+            color: var(--offwhite);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: var(--divider);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+            border: 1px solid rgba(52, 199, 179, 0.2);
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--teal), #ffd166, #ff6b6b);
+            transition: width 0.5s ease;
+        }
+
+        .streak {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #003369 100%);
+            text-align: center;
+            font-weight: bold;
+            color: var(--offwhite);
+            border: 1px solid rgba(255, 193, 203, 0.3);
+        }
+
+        .streak p {
+            font-size: 1.2em;
+            color: var(--pink);
+        }
+
+        .leaderboard {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #00223a 100%);
+        }
+
+        .leaderboard h3 {
+            color: var(--teal);
+            margin-bottom: 20px;
+        }
+
+        .leaderboard ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .leaderboard li {
+            padding: 15px;
+            border-bottom: 1px solid var(--divider);
+            background: rgba(0, 51, 105, 0.3);
+            margin: 8px 0;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .leaderboard li:hover {
+            transform: translateX(5px);
+            background: rgba(0, 51, 105, 0.5);
+        }
+
+        .rewards {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #00223a 100%);
+            border-top: 3px solid var(--pink);
+        }
+
+        .rewards h3 {
+            color: var(--pink);
+            margin-bottom: 20px;
+        }
+
+        .impact {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #001a2f 100%);
+            border-top: 3px solid var(--teal);
+        }
+
+        .impact h3 {
+            color: var(--teal);
+            margin-bottom: 20px;
+        }
+
+        .recommendations {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #00223a 100%);
+            border-top: 3px solid var(--teal);
+        }
+
+        .recommendations h3 {
+            color: var(--teal);
+            margin-bottom: 15px;
+        }
+
+        .recommendations a {
+            color: var(--pink) !important;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 2px dotted var(--pink);
+            padding-bottom: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .recommendations a:hover {
+            color: var(--offwhite) !important;
+            border-bottom: 2px solid var(--offwhite);
+        }
+
+        .community {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #003369 100%);
+            text-align: center;
+            border: 1px solid rgba(52, 199, 179, 0.3);
+            font-style: italic;
+            margin-bottom: 100px;
+        }
+
+        .community p {
+            font-size: 1.3em;
+            color: var(--offwhite);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h1, h2, h3 {
+            color: var(--offwhite);
+        }
+
+        p {
+            color: var(--text-gray);
+        }
+
+        @media (max-width: 768px) {
+            section {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            header {
+                padding: 20px 15px;
+            }
+
+            .score-card h2 {
+                font-size: 2em;
+            }
+
+            button {
+                padding: 10px 20px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                margin: 10px;
+                padding: 15px;
+            }
+
+            header {
+                padding: 15px 10px;
+            }
+
+            header img {
+                max-width: 80px;
+            }
+        }
+
+        .dropdown-content a {
+            text-align: left !important;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <div id="navbar-container"></div>
+
+    <main style="padding: 70px; padding-top: 0px;">
+        <section class="ai-insight">
+            <h3>AI Insight of the Day</h3>
+            <p>“Your water usage is higher during evening hours due to bathroom usage。”</p>
+        </section>
+
+        <section class="score-card">
+            <h2>Challenge Ratio: 1.12</h2>
+            <span class="badge high">High</span>
+            <br><br>
+            <button onclick="explainScore()">Why is my score like this?</button>
+        </section>
+
+        <section class="progress-level">
+            <h3>Progress & Level</h3>
+            <div class="progress-bar">
+                <div class="fill" style="width: 80%;"></div>
+            </div>
+            <p>Level: Bronze</p>
+        </section>
+
+        <section class="streak">
+            <p>🔥 9 Days Under Ideal Consumption</p>
+        </section>
+
+        <section class="leaderboard">
+            <h3>Leaderboard</h3>
+            <ul>
+                <li>1. Yasser - 0.8 - Gold 🥇</li>
+                <li>2. Mustafa - 0.9 - Silver 🥈</li>
+                <li>3. Huda - 1.0 - Bronze 🥉</li>
+            </ul>
+        </section>
+
+        <section class="rewards">
+            <h3>Rewards & Wallet</h3>
+            <p>Water Saved This Month: 500 Liters</p>
+            <p>Wallet Value: 240 EGP 💰</p>
+            <button>Redeem</button>
+        </section>
+
+        <section class="impact">
+            <h3>Monthly Impact & Forecast</h3>
+            <p>Monthly Savings: 1000 Liters</p>
+            <p>If you keep this behavior, you'll earn 240 EGP in 6 months.</p>
+        </section>
+
+        <section class="recommendations">
+            <h3>Smart Recommendations</h3>
+            <p>Appears if Ratio > 1: Shower usage is high. Try shorter showers or low-flow fixtures.</p>
+            <p>Check out our recommended <a href="product.html">water management products</a> to help you save more.</p>
+        </section>
+
+        <section class="community">
+            <p>“Together, users saved 1.2 million liters this month.”</p>
+        </section>
+    </main>
+
+    <script>
+        function explainScore() {
+            alert("Why is my score 1.12?\n- Shower usage is high\n- Number of household members varies\n- Peak time consumption");
+        }
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate progress bar on load
+            const progressFill = document.querySelector('.progress-bar .fill');
+            const computedWidth = getComputedStyle(progressFill).width;
+            progressFill.style.width = '0';
+            
+            setTimeout(() => {
+                progressFill.style.transition = 'width 1.5s ease-out';
+                progressFill.style.width = computedWidth;
+            }, 500);
+
+            // Add hover effects to all buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+
+    // Handle page load scroll restoration
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    window.addEventListener("load", () => {
+      window.scrollTo(0, 0);
+    });
+    </script>
+
+    <div id="footer-container"></div>
+
+    <link rel="stylesheet" href="/css/components.css">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="/js/load-components.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/footer.js"></script>
+    <script src="/js/awareness.js"></script>
+
+<script>
+  (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="_ugSacJw4DmGuOGzHNsWD";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+</body>
+</html>
